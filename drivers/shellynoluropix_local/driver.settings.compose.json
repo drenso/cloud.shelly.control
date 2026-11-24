@@ -1,0 +1,20 @@
+[
+  {
+    "$extends": "LedStrip.initial_state"
+  },
+  {
+    "$extends": "LedStrip.ddp_port"
+  },
+  {
+    "$extends": "LedStrip.audio_gain"
+  },
+  {
+    "$extends": "LedStrip.audio_norm"
+  },
+  {
+    "$extends": "installBleForwardingScript"
+  },
+  {
+    "$extends": "_shelly_device_info"
+  }
+]

@@ -1,0 +1,228 @@
+[
+  {
+    "key": "ble",
+    "status": {
+      "addr": "ac:a7:04:40:f9:0e,p",
+      "flags": ["scanning"]
+    },
+    "config": {
+      "rpc": {
+        "enable": false
+      }
+    }
+  },
+  {
+    "key": "blereceiver",
+    "status": {},
+    "config": {}
+  },
+  {
+    "key": "bthome",
+    "status": {},
+    "config": {}
+  },
+  {
+    "key": "cloud",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": "iot.shelly.cloud:6012/jrpc"
+    }
+  },
+  {
+    "key": "input:0",
+    "status": {
+      "id": 0,
+      "state": null
+    },
+    "config": {
+      "id": 0,
+      "name": null,
+      "type": "button",
+      "enable": true,
+      "invert": false
+    }
+  },
+  {
+    "key": "ledstrip:0",
+    "status": {
+      "id": 0,
+      "on": false,
+      "brightness": 100,
+      "bg_rgb": [0, 0, 0],
+      "effect": "aurora",
+      "palette": "rainbow",
+      "speed": 50,
+      "intensity": 50,
+      "flags": ["fix_order", "fix_proto", "fix_leds", "fix_modules"]
+    },
+    "config": {
+      "id": 0,
+      "name": null,
+      "initial_state": 2,
+      "ddp_port": 4048,
+      "effects": ["rainbow", "aurora", "colorwipe", "meteors", "solid"]
+    }
+  },
+  {
+    "key": "matter",
+    "status": {
+      "num_fabrics": 0,
+      "commissionable": false
+    },
+    "config": {
+      "enable": true
+    }
+  },
+  {
+    "key": "mqtt",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": null,
+      "client_id": "shellynoluropix-aca70440f90c",
+      "user": null,
+      "ssl_ca": null,
+      "topic_prefix": "shellynoluropix-aca70440f90c",
+      "rpc_ntf": true,
+      "status_ntf": false,
+      "use_client_cert": false,
+      "enable_rpc": true,
+      "enable_control": true
+    }
+  },
+  {
+    "key": "sys",
+    "status": {
+      "mac": "ACA70440F90C",
+      "restart_required": false,
+      "time": "15:38",
+      "unixtime": 1795531094,
+      "last_sync_ts": 1795531048,
+      "uptime": 1709,
+      "ram_size": 340448,
+      "ram_free": 116588,
+      "ram_min_free": 100044,
+      "fs_size": 917504,
+      "fs_free": 434176,
+      "cfg_rev": 14,
+      "kvs_rev": 0,
+      "schedule_rev": 0,
+      "webhook_rev": 0,
+      "ledstrip_effects_rev": 0,
+      "btrelay_rev": 0,
+      "available_updates": {},
+      "reset_reason": 3,
+      "backup": {},
+      "default_config": {
+        "exists": false,
+        "max_size": 57280
+      },
+      "utc_offset": 3600
+    },
+    "config": {
+      "device": {
+        "name": null,
+        "mac": "ACA70440F90C",
+        "fw_id": "20261119-130536/gf548a50",
+        "discoverable": true,
+        "eco_mode": false,
+        "tls_check_cert_validity_time": true,
+        "enhanced_security": false
+      },
+      "location": {
+        "tz": "Europe/Amsterdam",
+        "lat": 52.2332,
+        "lon": 6.8959
+      },
+      "debug": {
+        "level": 2,
+        "file_level": null,
+        "mqtt": {
+          "enable": false
+        },
+        "websocket": {
+          "enable": true
+        },
+        "udp": {
+          "addr": null
+        }
+      },
+      "ui_data": {
+        "device_revision": "1-4"
+      },
+      "rpc_udp": {
+        "dst_addr": null,
+        "listen_port": null
+      },
+      "sntp": {
+        "server": "time.cloudflare.com"
+      },
+      "rpc_uart": {
+        "enable": true
+      },
+      "cfg_rev": 14
+    }
+  },
+  {
+    "key": "wifi",
+    "status": {
+      "sta_ip": "192.168.222.114",
+      "status": "got ip",
+      "ssid": "DrensoDev",
+      "channel": 11,
+      "rssi": -62,
+      "bssid": "76:ac:b9:2c:8c:03",
+      "sta_ip6": ["fe80::aea7:4ff:fe40:f90c", "fda3:bd4d:c635:57e8:aea7:4ff:fe40:f90c"]
+    },
+    "config": {
+      "ap": {
+        "ssid": "ShellyNoluRopix-ACA70440F90C",
+        "is_open": true,
+        "enable": false,
+        "range_extender": {
+          "enable": false
+        }
+      },
+      "sta": {
+        "ssid": "DrensoDev",
+        "is_open": false,
+        "enable": true,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "sta1": {
+        "ssid": null,
+        "is_open": true,
+        "enable": false,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "roam": {
+        "rssi_thr": -80,
+        "interval": 60
+      }
+    }
+  },
+  {
+    "key": "ws",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": null,
+      "ssl_ca": "ca.pem"
+    }
+  }
+]

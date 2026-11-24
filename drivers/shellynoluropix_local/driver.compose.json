@@ -1,0 +1,13 @@
+{
+  "$extends": ["local"],
+  "name": {
+    "en": "Nolu Ropix - LAN"
+  },
+  "class": "light",
+  "capabilities": ["onoff"],
+  "images": {
+    "small": "/assets/drivers/shellynoluropix/images/small.png",
+    "large": "/assets/drivers/shellynoluropix/images/large.png",
+    "xlarge": "/assets/drivers/shellynoluropix/images/xlarge.png"
+  }
+}
