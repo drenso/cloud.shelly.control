@@ -10,13 +10,22 @@ import {
 } from '../Rpc.js';
 import { RpcError } from '../RpcError.js';
 import { createAuthenticationResponse, NoPassword } from '../Authentication.js';
-import { Agent, type Dispatcher } from 'undici';
+import https from 'node:https';
+import type { IncomingHttpHeaders } from 'node:http';
+import * as http from 'node:http';
 
 type AuthenticationChallenge = {
   qop: 'auth' | 'auth-int';
   realm: string;
   nonce: string;
   algorithm: string;
+};
+
+type Response = {
+  statusCode?: number;
+  statusText?: string;
+  headers: IncomingHttpHeaders;
+  body: string;
 };
 
 export class HttpError extends Error {
@@ -28,8 +37,6 @@ export class HttpError extends Error {
 }
 
 export default class HttpChannel implements RpcChannel {
-  private dispatcher: Dispatcher;
-
   private messageId = 1;
 
   public constructor(
@@ -39,13 +46,7 @@ export default class HttpChannel implements RpcChannel {
     public useHttps: boolean,
     public ha1: string | null,
     private onHttpsUpgrade?: () => Promise<void>,
-  ) {
-    this.dispatcher = new Agent({
-      connect: {
-        rejectUnauthorized: false,
-      },
-    });
-  }
+  ) {}
 
   public disconnect(): void {}
 
@@ -63,27 +64,68 @@ export default class HttpChannel implements RpcChannel {
         this.debug(`Resending ${requestFrame.id} with auth:`, requestFrame.method);
       }
       const withHttps = this.useHttps;
-      const response = await this.dispatcher.request<Result>({
-        origin: withHttps ? `https://${this.address}` : `http://${this.address}`,
-        path: '/rpc',
-        method: 'POST',
-        body: JSON.stringify(requestFrame),
-      });
-      // this.debug(`Response ${requestFrame.id}:`, response);
+
+      const {
+        promise: responsePromise,
+        resolve: responseResolve,
+        reject: responseReject,
+      } = Promise.withResolvers<Response>();
+      const sendBody = JSON.stringify(requestFrame);
+      const request = (withHttps ? https : http).request(
+        {
+          host: this.address,
+          path: '/rpc',
+          method: 'POST',
+          rejectUnauthorized: false,
+          headers: {
+            'content-type': 'application/json',
+            'content-length': Buffer.byteLength(sendBody),
+          },
+        },
+        res => {
+          res.setEncoding('utf8');
+          res.on('error', error => {
+            responseReject(error);
+          });
+          let rawData = '';
+          res.on('data', (chunk: string) => (rawData += chunk));
+          res.on('end', () => {
+            responseResolve({
+              statusCode: res.statusCode,
+              statusText: res.statusMessage,
+              headers: res.headers,
+              body: rawData,
+            });
+          });
+        },
+      );
+
+      request.on('error', err => responseReject(err));
+      request.setTimeout(30_000, () => request.destroy(new Error('Timed out after 30 seconds')));
+
+      try {
+        request.write(sendBody);
+        request.end();
+      } catch (err) {
+        responseReject(err);
+      }
+
+      const response = await responsePromise;
 
       if (response.statusCode === 307) {
         // We already upgraded to HTTPS and do not expect another redirect
         if (withHttps) {
-          throw new HttpError(response.statusCode, response.statusText);
+          throw new HttpError(response.statusCode, response.statusText!);
         }
         const redirect = response.headers['location'] as string;
-        if (redirect.startsWith('https://') && redirect.slice('https://'.length, -'/rpc'.length) === this.address) {
+        const parsedUrl = new URL(redirect);
+        if (parsedUrl.protocol === 'https:' && parsedUrl.host === this.address) {
           this.debug('Redirected to HTTPS');
           this.useHttps = true;
           await this.onHttpsUpgrade?.();
           return this.sendRequestFrame(requestFrame);
         } else {
-          throw new HttpError(response.statusCode, response.statusText);
+          throw new HttpError(response.statusCode, response.statusText!);
         }
       }
 
@@ -107,10 +149,10 @@ export default class HttpChannel implements RpcChannel {
       }
 
       if (response.statusCode !== 200) {
-        throw new HttpError(response.statusCode, response.statusText);
+        throw new HttpError(response.statusCode!, response.statusText!);
       }
 
-      const json = (await response.body.json()) as ResponseFrame<Result>;
+      const json = JSON.parse(response.body) as ResponseFrame<Result>;
       const error = json as ResponseErrorFrame;
       const result = json as ResponseSuccessFrame<Result>;
       if (error.error !== undefined) {
