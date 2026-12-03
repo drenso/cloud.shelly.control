@@ -1,0 +1,444 @@
+[
+  {
+    "key": "ble",
+    "status": {
+      "addr": "ac:eb:e6:fd:50:62,p"
+    },
+    "config": {
+      "rpc": {
+        "enable": false
+      }
+    }
+  },
+  {
+    "key": "bthome",
+    "status": {},
+    "config": {}
+  },
+  {
+    "key": "cloud",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": "iot.shelly.cloud:6012/jrpc"
+    }
+  },
+  {
+    "key": "ir",
+    "status": {},
+    "config": {
+      "raw_receive": false
+    }
+  },
+  {
+    "key": "ir_ui",
+    "status": {},
+    "config": {
+      "indications": {
+        "learning_started": {
+          "enable": true,
+          "brightness": 100,
+          "rgb": [255, 255, 255]
+        },
+        "code_saved": {
+          "enable": true,
+          "brightness": 100,
+          "rgb": [0, 255, 0]
+        },
+        "learning_timeout": {
+          "enable": true,
+          "brightness": 100,
+          "rgb": [255, 0, 0]
+        },
+        "learning_stopped": {
+          "enable": true,
+          "brightness": 100,
+          "rgb": [255, 0, 0]
+        },
+        "code_emitted": {
+          "enable": true,
+          "brightness": 100,
+          "rgb": [255, 255, 255]
+        }
+      }
+    }
+  },
+  {
+    "key": "ircode:200",
+    "status": {
+      "id": 200,
+      "uid": "1485ac7b-8e01-493d-a3f1-b84fed8d5de5",
+      "symbols": 38
+    },
+    "config": {
+      "id": 200,
+      "name": "power",
+      "function": null,
+      "device_id": 200,
+      "freq": 38000,
+      "timings": [
+        8970, -4490, 580, -530, 540, -560, 550, -550, 570, -530, 580, -530, 540, -560, 570, -530, 550, -550, 580, -1650,
+        580, -1660, 540, -1690, 570, -1660, 570, -1660, 550, -1680, 570, -1660, 550, -550, 550, -1690, 570, -530, 550,
+        -1680, 570, -530, 580, -1650, 580, -530, 540, -560, 550, -550, 550, -550, 580, -1660, 570, -530, 570, -1660,
+        550, -550, 550, -1680, 580, -1650, 580, -1650, 580, -42090, 9000, -2210, 540, -96530, 9000, -2210, 570
+      ]
+    }
+  },
+  {
+    "key": "ircode:201",
+    "status": {
+      "id": 201,
+      "uid": "ba9417ae-b08d-4927-9a67-4b4357fbbe11",
+      "symbols": 36
+    },
+    "config": {
+      "id": 201,
+      "name": "vol_up",
+      "function": null,
+      "device_id": 201,
+      "freq": 38000,
+      "timings": [
+        8970, -4500, 540, -560, 540, -560, 540, -570, 530, -570, 540, -560, 540, -560, 540, -570, 530, -570, 540, -1690,
+        540, -1690, 540, -1690, 540, -1690, 540, -1690, 540, -1700, 530, -1700, 530, -570, 540, -1690, 540, -1690, 540,
+        -560, 540, -1700, 530, -1700, 530, -570, 540, -560, 540, -560, 540, -570, 530, -570, 540, -1690, 540, -560, 540,
+        -570, 530, -1700, 530, -1700, 530, -1700, 540, -42080, 8960, -2240, 540
+      ]
+    }
+  },
+  {
+    "key": "ircode:202",
+    "status": {
+      "id": 202,
+      "uid": "8acf0fbc-78ac-43f5-afeb-6f461019b1e8",
+      "symbols": 36
+    },
+    "config": {
+      "id": 202,
+      "name": "vol_down",
+      "function": null,
+      "device_id": 201,
+      "freq": 38000,
+      "timings": [
+        8990, -4470, 540, -570, 560, -540, 560, -540, 540, -560, 540, -570, 540, -560, 540, -560, 570, -530, 540, -1700,
+        530, -1700, 540, -1690, 540, -1690, 540, -1690, 540, -1690, 540, -1690, 540, -570, 530, -570, 540, -1690, 540,
+        -560, 540, -1690, 540, -1700, 530, -570, 540, -560, 540, -560, 540, -1690, 540, -570, 530, -1700, 530, -570,
+        540, -560, 540, -1690, 540, -1700, 530, -1700, 530, -42080, 8970, -2240, 540
+      ]
+    }
+  },
+  {
+    "key": "irdevice:200",
+    "status": {
+      "id": 200,
+      "uid": "15d6e079-ed2a-4827-b5dc-c1b204ecafee",
+      "last_emitted": [
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796383202.9
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796380311.22
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796377832.76
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796377830.13
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796377800.49
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796377796.68
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796311387.22
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796311296.18
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796309970.82
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796309966.02
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796309893.09
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796309884.83
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796305324.78
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796304489.25
+        },
+        {
+          "function": null,
+          "id": 200,
+          "ts": 1796304478.69
+        }
+      ]
+    },
+    "config": {
+      "id": 200,
+      "name": "Test",
+      "type": null,
+      "model": null
+    }
+  },
+  {
+    "key": "irdevice:201",
+    "status": {
+      "id": 201,
+      "uid": "c7604f7e-bf0b-4e4b-84e8-c77d76ee3365",
+      "last_emitted": [
+        {
+          "function": null,
+          "id": 201,
+          "ts": 1796383313.75
+        },
+        {
+          "function": null,
+          "id": 201,
+          "ts": 1796380317.88
+        },
+        {
+          "function": null,
+          "id": 201,
+          "ts": 1796380316
+        },
+        {
+          "function": null,
+          "id": 202,
+          "ts": 1796315923.18
+        },
+        {
+          "function": null,
+          "id": 202,
+          "ts": 1796315800.26
+        },
+        {
+          "function": null,
+          "id": 202,
+          "ts": 1796315799.55
+        },
+        {
+          "function": null,
+          "id": 202,
+          "ts": 1796315799.06
+        },
+        {
+          "function": null,
+          "id": 202,
+          "ts": 1796315798.1
+        },
+        {
+          "function": null,
+          "id": 202,
+          "ts": 1796315795.51
+        },
+        {
+          "function": null,
+          "id": 201,
+          "ts": 1796315792.1
+        }
+      ]
+    },
+    "config": {
+      "id": 201,
+      "name": "TV",
+      "type": null,
+      "model": null
+    }
+  },
+  {
+    "key": "mqtt",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": null,
+      "client_id": "shellyirctrlg4-acebe6fd5060",
+      "user": null,
+      "ssl_ca": null,
+      "topic_prefix": "shellyirctrlg4-acebe6fd5060",
+      "rpc_ntf": true,
+      "status_ntf": false,
+      "use_client_cert": false,
+      "enable_rpc": true,
+      "enable_control": true
+    }
+  },
+  {
+    "key": "sys",
+    "status": {
+      "mac": "ACEBE6FD5060",
+      "restart_required": false,
+      "time": "16:10",
+      "unixtime": 1796397049,
+      "last_sync_ts": 1796396212,
+      "uptime": 13730,
+      "ram_size": 348016,
+      "ram_free": 211808,
+      "ram_min_free": 188080,
+      "fs_size": 917504,
+      "fs_free": 569344,
+      "cfg_rev": 45,
+      "kvs_rev": 0,
+      "schedule_rev": 0,
+      "webhook_rev": 0,
+      "btrelay_rev": 0,
+      "available_updates": {},
+      "alt": {
+        "IRG4ZB": {
+          "name": "Shelly IR Controller Gen4",
+          "desc": "IR Controller Gen4 with Zigbee",
+          "stable": {
+            "version": "2.2.2-ir",
+            "build_id": "20261130-123515/2.2.2-ir-g6e6bd32"
+          }
+        }
+      },
+      "reset_reason": 1,
+      "backup": {},
+      "default_config": {
+        "exists": false,
+        "max_size": 57280
+      },
+      "utc_offset": 3600
+    },
+    "config": {
+      "device": {
+        "name": null,
+        "mac": "ACEBE6FD5060",
+        "fw_id": "20261130-123541/2.2.2-ir-g6e6bd32",
+        "discoverable": true,
+        "eco_mode": false,
+        "tls_check_cert_validity_time": true,
+        "enhanced_security": false
+      },
+      "location": {
+        "tz": "Europe/Amsterdam",
+        "lat": 52.2332,
+        "lon": 6.8959
+      },
+      "debug": {
+        "level": 2,
+        "file_level": null,
+        "mqtt": {
+          "enable": false
+        },
+        "websocket": {
+          "enable": false
+        },
+        "file_log": {
+          "enable": false
+        },
+        "udp": {
+          "addr": null
+        }
+      },
+      "ui_data": {
+        "device_revision": "1-16"
+      },
+      "rpc_udp": {
+        "dst_addr": null,
+        "listen_port": null
+      },
+      "sntp": {
+        "server": "time.cloudflare.com"
+      },
+      "cfg_rev": 45
+    }
+  },
+  {
+    "key": "wifi",
+    "status": {
+      "sta_ip": "192.168.222.174",
+      "status": "got ip",
+      "ssid": "DrensoDev",
+      "channel": 11,
+      "rssi": -57,
+      "bssid": "76:ac:b9:2c:8c:03",
+      "sta_ip6": ["fe80::aeeb:e6ff:fefd:5060", "fda3:bd4d:c635:57e8:aeeb:e6ff:fefd:5060"]
+    },
+    "config": {
+      "ap": {
+        "ssid": "ShellyIRCtrlG4-ACEBE6FD5060",
+        "is_open": true,
+        "enable": false,
+        "range_extender": {
+          "enable": false
+        }
+      },
+      "sta": {
+        "ssid": "DrensoDev",
+        "is_open": false,
+        "enable": true,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "sta1": {
+        "ssid": null,
+        "is_open": true,
+        "enable": false,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "roam": {
+        "rssi_thr": -80,
+        "interval": 60
+      }
+    }
+  },
+  {
+    "key": "ws",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": true,
+      "server": "wss://192.168.222.137:6114",
+      "ssl_ca": "*"
+    }
+  }
+]

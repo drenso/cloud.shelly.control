@@ -1,0 +1,13 @@
+{
+  "$extends": ["local"],
+  "name": {
+    "en": "IR Controller Gen4 - LAN"
+  },
+  "class": "remote",
+  "capabilities": [],
+  "images": {
+    "small": "/assets/drivers/shellyirctrlg4/images/small.png",
+    "large": "/assets/drivers/shellyirctrlg4/images/large.png",
+    "xlarge": "/assets/drivers/shellyirctrlg4/images/xlarge.png"
+  }
+}
