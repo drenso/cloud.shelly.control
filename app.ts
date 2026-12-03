@@ -11,6 +11,7 @@ import CircuitBreaker from './lib/component/components/CircuitBreaker.js';
 import DevicePower from './lib/component/components/DevicePower.js';
 import Enum from './lib/component/components/Enum.js';
 import Input from './lib/component/components/Input.js';
+import IRCode from './lib/component/components/IRCode.js';
 import LedStrip from './lib/component/components/LedStrip.js';
 import NumberComponent from './lib/component/components/Number.js';
 import PresenceZone from './lib/component/components/PresenceZone.js';
@@ -213,6 +214,7 @@ export default class ShellyApp extends Homey.App {
     DevicePower.registerFlowCards(this);
     Enum.registerFlowCards(this);
     Input.registerFlowCards(this);
+    IRCode.registerFlowCards(this);
     LedStrip.registerFlowCards(this);
     NumberComponent.registerFlowCards(this);
     PresenceZone.registerFlowCards(this);

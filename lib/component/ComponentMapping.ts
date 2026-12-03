@@ -17,6 +17,7 @@ import HTUI from './components/HTUI.js';
 import Humidity from './components/Humidity.js';
 import Illuminance from './components/Illuminance.js';
 import Input from './components/Input.js';
+import IRCode from './components/IRCode.js';
 import LedStrip from './components/LedStrip.js';
 import Light from './components/Light.js';
 import Number from './components/Number.js';
@@ -58,6 +59,7 @@ export const ComponentWithIdMapping = {
   humidity: Humidity,
   illuminance: Illuminance,
   input: Input,
+  ircode: IRCode,
   ledstrip: LedStrip,
   light: Light,
   number: Number,
