@@ -52,6 +52,7 @@ type NamespaceMethodMapping = {
   Illuminance: ['GetConfig', 'SetConfig', 'GetStatus'];
   Input: ['SetConfig', 'GetConfig', 'GetStatus', 'CheckExpression', 'ResetCounters', 'Trigger'];
   IRCode: ['GetConfig', 'SetConfig', 'GetStatus', 'Emit'];
+  IRDevice: ['GetConfig', 'SetConfig', 'GetStatus', 'LearnCode', 'StopLearnCode', 'StoreCode', 'DeleteCode'];
   LedStrip: [
     'SetConfig',
     'GetConfig',
