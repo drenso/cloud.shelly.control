@@ -81,7 +81,7 @@ export default class InboundWebsocketChannel implements RpcChannel {
 
     this.ws.on('redirect', async url => {
       const parsedUrl = new URL(url);
-      if (parsedUrl.protocol === 'wss:' && parsedUrl.host === this.address) {
+      if (parsedUrl.protocol === 'wss:' && parsedUrl.host === this.address && parsedUrl.pathname === '/rpc') {
         this.debug('Redirected to HTTPS');
         await this.onHttpsUpgrade?.();
       } else {

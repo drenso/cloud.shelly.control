@@ -119,7 +119,7 @@ export default class HttpChannel implements RpcChannel {
         }
         const redirect = response.headers['location'] as string;
         const parsedUrl = new URL(redirect);
-        if (parsedUrl.protocol === 'https:' && parsedUrl.host === this.address) {
+        if (parsedUrl.protocol === 'https:' && parsedUrl.host === this.address && parsedUrl.pathname === '/rpc') {
           this.debug('Redirected to HTTPS');
           this.useHttps = true;
           await this.onHttpsUpgrade?.();
