@@ -17,6 +17,7 @@ import HTUI from './components/HTUI.js';
 import Humidity from './components/Humidity.js';
 import Illuminance from './components/Illuminance.js';
 import Input from './components/Input.js';
+import IR from './components/IR.js';
 import IRCode from './components/IRCode.js';
 import IRDevice from './components/IRDevice.js';
 import LedStrip from './components/LedStrip.js';
@@ -79,6 +80,7 @@ export const ComponentWithIdMapping = {
 } as const;
 export const ComponentWithoutIdMapping = {
   ht_ui: HTUI,
+  ir: IR,
   pill: Pill,
   plugpm_ui: PlugpmUI,
   plugs_ui: PlugsUI,

@@ -51,6 +51,7 @@ type NamespaceMethodMapping = {
   Humidity: ['SetConfig', 'GetConfig', 'GetStatus'];
   Illuminance: ['GetConfig', 'SetConfig', 'GetStatus'];
   Input: ['SetConfig', 'GetConfig', 'GetStatus', 'CheckExpression', 'ResetCounters', 'Trigger'];
+  IR: ['GetConfig', 'SetConfig', 'GetStatus', 'AddDevice', 'DeleteDevice', 'EmitRaw'];
   IRCode: ['GetConfig', 'SetConfig', 'GetStatus', 'Emit'];
   IRDevice: ['GetConfig', 'SetConfig', 'GetStatus', 'LearnCode', 'StopLearnCode', 'StoreCode', 'DeleteCode'];
   LedStrip: [
