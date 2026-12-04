@@ -54,6 +54,7 @@ type NamespaceMethodMapping = {
   IR: ['GetConfig', 'SetConfig', 'GetStatus', 'AddDevice', 'DeleteDevice', 'EmitRaw'];
   IRCode: ['GetConfig', 'SetConfig', 'GetStatus', 'Emit'];
   IRDevice: ['GetConfig', 'SetConfig', 'GetStatus', 'LearnCode', 'StopLearnCode', 'StoreCode', 'DeleteCode'];
+  IRUI: ['GetConfig', 'SetConfig', 'GetStatus'];
   LedStrip: [
     'SetConfig',
     'GetConfig',

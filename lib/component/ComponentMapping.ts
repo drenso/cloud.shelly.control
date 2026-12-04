@@ -20,6 +20,7 @@ import Input from './components/Input.js';
 import IR from './components/IR.js';
 import IRCode from './components/IRCode.js';
 import IRDevice from './components/IRDevice.js';
+import IRUI from './components/IRUI.js';
 import LedStrip from './components/LedStrip.js';
 import Light from './components/Light.js';
 import Number from './components/Number.js';
@@ -81,6 +82,7 @@ export const ComponentWithIdMapping = {
 export const ComponentWithoutIdMapping = {
   ht_ui: HTUI,
   ir: IR,
+  ir_ui: IRUI,
   pill: Pill,
   plugpm_ui: PlugpmUI,
   plugs_ui: PlugsUI,
