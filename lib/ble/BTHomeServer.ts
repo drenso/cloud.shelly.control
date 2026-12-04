@@ -70,6 +70,7 @@ export class BTHomeServer {
     }
     device.log('Uninstalling BLE forwarding in script:', scriptId);
     await Delete(device.getChannel(), scriptId).then(() => {
+      device.bleForwardScript = undefined;
       device.bleForwardScriptId = null;
     });
     this.debug(`BLE forwarding removed from ${device.deviceId}`);

@@ -129,7 +129,7 @@ export class VirtualDevice {
   private outboundWsRetries = 0;
   private initRetries = 0;
 
-  private bleForwardScript: Script | undefined;
+  public bleForwardScript: Script | undefined;
 
   private sleepingKeepaliveTimeout?: NodeJS.Timeout;
 
@@ -563,7 +563,6 @@ export class VirtualDevice {
       throw new Error('No initial components defined');
     }
     const homeyDevices: readonly ShellyLocalDevice[] = this.initialHomeyDevices;
-    const oldComponents = this.initialComponents;
 
     // Mark Homey devices as initializing
     const markInitializingPromise = Promise.all(
@@ -577,24 +576,17 @@ export class VirtualDevice {
     const components =
       (this.initialComponentResponses as ShellyGetComponentsResponseComponent[]) ?? (await this.retrieveComponents());
 
-    // Check which changes were made to the components since last time
-    const newComponents = components.map(component => component.key);
-    const { added: addedComponents, removed: removedComponents } = diffArrays(oldComponents, newComponents);
-
-    this.debug('Removed components:', removedComponents);
-    this.debug('Added components:', addedComponents);
-
     const methodMapping = await this.getMethodMapping();
 
     await this.initializeComponents(components);
 
     if (this.bleForwardScriptId !== null) {
-      const forwardingScript = this.virtualComponents.get(`script:${this.bleForwardScriptId}`) as Script;
+      const forwardingScript = this.virtualComponents.get(`script:${this.bleForwardScriptId}`) as Script | undefined;
       if (this.bleForwardScript !== forwardingScript) {
         this.bleForwardScript?.scriptMitt.off('homey_ble_forward');
 
         this.debug('Handling BLE forwarding from script', this.bleForwardScriptId);
-        forwardingScript.scriptMitt.on('homey_ble_forward', event => {
+        forwardingScript?.scriptMitt.on('homey_ble_forward', event => {
           this.app.btHomeServer.handleForward(event as BleForwardEventData);
         });
 
@@ -649,9 +641,26 @@ export class VirtualDevice {
   }
 
   private async initializeComponents(components: ShellyGetComponentsResponseComponent[]): Promise<void> {
+    // Check which changes were made to the components since last time
+    const newComponents = components.map(component => component.key);
+    const oldComponents = this.initialComponents;
+
+    const { added: addedComponents, removed: removedComponents } = diffArrays(oldComponents ?? [], newComponents);
+
+    this.debug('Removed components:', removedComponents);
+    this.debug('Added components:', addedComponents);
+
+    for (const componentId of removedComponents) {
+      if (this.bleForwardScript === this.initializedComponents.get(componentId)) {
+        this.bleForwardScript = undefined;
+        this.bleForwardScriptId = null;
+      }
+      this.initializedComponents.delete(componentId);
+    }
+
     for (const component of components) {
       if (this.initializedComponents.has(component.key)) {
-        this.debug('Already registered component:', component.key);
+        this.debug('Added component already registered:', component.key);
         continue;
       }
       const [componentName] = component.key.split(':') as [string, `${number}` | undefined];
@@ -852,6 +861,7 @@ export class VirtualDevice {
   private async unregister(): Promise<void> {
     try {
       await this.disconnect();
+      this.initializedComponents.clear();
     } finally {
       await this.app.removeVirtualDevice(this);
       this.log('Uninitialized');

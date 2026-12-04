@@ -48,6 +48,8 @@ export default class ShellyLocalDevice extends Homey.Device {
         .catch(err => this.error(`Error while unregistering from component ${component.getComponentKey()}:`, err));
     }
 
+    this.virtualComponents.clear();
+
     if (this.virtualDevice !== undefined) {
       this.virtualDevice
         .transition({ action: 'removed_homey_device', id: this.getTypedData().id })
@@ -69,12 +71,6 @@ export default class ShellyLocalDevice extends Homey.Device {
     this.virtualDevice = virtualDevice;
     await this.ready();
 
-    const oldComponents = this.getTypedStore().components;
-    const { added: addedComponents, removed: removedComponents } = diffArrays(oldComponents, newComponents);
-
-    this.debug('Removed components:', removedComponents);
-    this.debug('Added components:', addedComponents);
-
     await this.registerComponents(newComponents, methodMapping);
     await this.setTypedStoreValue('components', newComponents);
 
@@ -86,6 +82,21 @@ export default class ShellyLocalDevice extends Homey.Device {
     newComponents: string[],
     methodMapping: Partial<Record<NameSpace, ComponentMethod<NameSpace>[]>>,
   ): Promise<void> {
+    const oldComponents = this.getTypedStore().components;
+    const { added: addedComponents, removed: removedComponents } = diffArrays(oldComponents, newComponents);
+
+    this.debug('Removed components:', removedComponents);
+    this.debug('Added components:', addedComponents);
+
+    for (const componentId of removedComponents) {
+      const component = this.virtualComponents.get(componentId);
+      if (component === undefined) {
+        continue;
+      }
+      await component.unregisterHomeyDevice(this);
+      this.virtualComponents.delete(componentId);
+    }
+
     for (const componentId of newComponents) {
       if (this.virtualComponents.has(componentId)) {
         this.debug('Already registered component:', componentId);
