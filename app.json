@@ -14719,6 +14719,341 @@
         "lan"
       ],
       "capabilities": [
+        "onoff.privacy",
+        "alarm_motion",
+        "hidden.has_camera_motion",
+        "hidden.has_camera",
+        "shelly_fs_free",
+        "shelly_fs_size",
+        "shelly_storage_active",
+        "shelly_storage_present"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Error Alarm"
+          }
+        },
+        "button.restart": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Restart Device"
+          }
+        }
+      },
+      "pair": [
+        {
+          "id": "pairing_information",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "authenticate_devices"
+          }
+        },
+        {
+          "id": "authenticate_devices",
+          "template": "loading",
+          "options": {
+            "text": "pair.loading_devices"
+          }
+        },
+        {
+          "id": "loading_devices",
+          "template": "loading",
+          "options": {
+            "text": "pair.loading_devices"
+          }
+        },
+        {
+          "id": "device_password"
+        },
+        {
+          "id": "add_subdevices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "repair"
+        }
+      ],
+      "name": {
+        "en": "Window Camera - LAN"
+      },
+      "class": "camera",
+      "images": {
+        "small": "/assets/drivers/shellycamwindow/images/small.png",
+        "large": "/assets/drivers/shellycamwindow/images/large.png",
+        "xlarge": "/assets/drivers/shellycamwindow/images/xlarge.png"
+      },
+      "id": "shellycamwindow_local",
+      "settings": [
+        {
+          "id": "Camera:led.enable",
+          "type": "checkbox",
+          "label": {
+            "en": "Indicator LED Enabled"
+          },
+          "value": true
+        },
+        {
+          "id": "Camera:sounds.enable",
+          "type": "checkbox",
+          "label": {
+            "en": "Sounds enabled"
+          },
+          "value": true
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Camera - Motion"
+          },
+          "children": [
+            {
+              "id": "Camera:motion.recording.enable",
+              "type": "checkbox",
+              "label": {
+                "en": "Record on motion"
+              },
+              "value": true
+            },
+            {
+              "id": "Camera:motion.sensitivity",
+              "type": "dropdown",
+              "label": {
+                "en": "Sensitivity"
+              },
+              "value": "medium",
+              "values": [
+                {
+                  "id": "very_low",
+                  "label": {
+                    "en": "Very Low"
+                  }
+                },
+                {
+                  "id": "low",
+                  "label": {
+                    "en": "Low"
+                  }
+                },
+                {
+                  "id": "medium",
+                  "label": {
+                    "en": "Medium"
+                  }
+                },
+                {
+                  "id": "high",
+                  "label": {
+                    "en": "High"
+                  }
+                },
+                {
+                  "id": "very_high",
+                  "label": {
+                    "en": "Very High"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Camera - Audio"
+          },
+          "children": [
+            {
+              "id": "Camera:audio.input.enable",
+              "type": "checkbox",
+              "label": {
+                "en": "Microphone enabled"
+              },
+              "value": true
+            },
+            {
+              "id": "Camera:audio.output.volume",
+              "type": "number",
+              "label": {
+                "en": "Speaker volume"
+              },
+              "value": 0,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "units": "%"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Camera - Video"
+          },
+          "children": [
+            {
+              "id": "Camera:video.brightness",
+              "type": "number",
+              "label": {
+                "en": "Brightness"
+              },
+              "value": 0,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "units": "%"
+            },
+            {
+              "id": "Camera:video.contrast",
+              "type": "number",
+              "label": {
+                "en": "Contrast"
+              },
+              "value": 0,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "units": "%"
+            },
+            {
+              "id": "Camera:video.saturation",
+              "type": "number",
+              "label": {
+                "en": "Saturation"
+              },
+              "value": 0,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "units": "%"
+            },
+            {
+              "id": "Camera:video.sharpness",
+              "type": "number",
+              "label": {
+                "en": "Sharpness"
+              },
+              "value": 0,
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "units": "%"
+            },
+            {
+              "id": "Camera:video.tint",
+              "type": "number",
+              "label": {
+                "en": "Tint"
+              },
+              "value": 0,
+              "min": -256,
+              "max": 256,
+              "step": 1
+            },
+            {
+              "id": "Camera:video.temperature",
+              "type": "number",
+              "label": {
+                "en": "Colour Temperature"
+              },
+              "value": 0,
+              "min": -256,
+              "max": 256,
+              "step": 1
+            },
+            {
+              "id": "Camera:video.flip",
+              "type": "checkbox",
+              "label": {
+                "en": "Flip image"
+              },
+              "value": false
+            },
+            {
+              "id": "Camera:video.mirror",
+              "type": "checkbox",
+              "label": {
+                "en": "Mirror image"
+              },
+              "value": false
+            },
+            {
+              "id": "Camera:video.antiflicker",
+              "type": "dropdown",
+              "label": {
+                "en": "Anti-flicker"
+              },
+              "value": "50Hz",
+              "values": [
+                {
+                  "id": "50Hz",
+                  "label": {
+                    "en": "50 Hz"
+                  }
+                },
+                {
+                  "id": "60Hz",
+                  "label": {
+                    "en": "60 Hz"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "installBleForwardingScript",
+          "type": "checkbox",
+          "label": {
+            "en": "Install BLE forwarding script"
+          },
+          "hint": {
+            "en": "If enabled, a script will be started on this device to forward BLE messages from other Shelly devices. This ensures that messages from the other BLE devices can be handled even if they are out of range of your Homey device."
+          },
+          "value": false
+        },
+        {
+          "id": "_shelly_device_info",
+          "type": "group",
+          "label": {
+            "en": "Device information"
+          },
+          "children": [
+            {
+              "id": "_shelly_device_id",
+              "type": "label",
+              "label": {
+                "en": "Device identifier"
+              },
+              "value": "-"
+            },
+            {
+              "id": "_shelly_ip",
+              "type": "label",
+              "label": {
+                "en": "IP address"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilities": [
         "onoff",
         "dim",
         "light_mode",

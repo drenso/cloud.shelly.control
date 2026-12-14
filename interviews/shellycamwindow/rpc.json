@@ -1,0 +1,278 @@
+[
+  {
+    "key": "ble",
+    "status": {
+      "addr": "08:76:83:1f:c1:6a,p"
+    },
+    "config": {
+      "rpc": {
+        "enable": false
+      }
+    }
+  },
+  {
+    "key": "camera:0",
+    "status": {
+      "id": 0,
+      "arm": true,
+      "privacy": false,
+      "streamer": "running",
+      "motion": false,
+      "streams": 1,
+      "recording_encryption": {
+        "configured": false
+      },
+      "streamer_version": "130"
+    },
+    "config": {
+      "id": 0,
+      "name": null,
+      "led": {
+        "enable": true
+      },
+      "audio": {
+        "input": {
+          "enable": true
+        },
+        "output": {
+          "volume": 100
+        }
+      },
+      "sounds": {
+        "enable": true
+      },
+      "motion": {
+        "sensitivity": "medium",
+        "recording": {
+          "enable": true
+        }
+      },
+      "rtsp": {
+        "enable": false
+      },
+      "onvif": {
+        "enable": false,
+        "user": null
+      },
+      "video": {
+        "brightness": 50,
+        "contrast": 50,
+        "flip": false,
+        "mirror": false,
+        "saturation": 50,
+        "sharpness": 50,
+        "tint": 0,
+        "temperature": 0,
+        "antiflicker": "50Hz"
+      },
+      "osd": {
+        "datetime": {
+          "enable": true,
+          "position": "top_left",
+          "format": "2006-01-02 15:04:05"
+        },
+        "name": {
+          "enable": true,
+          "position": "bottom_right"
+        }
+      },
+      "streams": {
+        "0": {
+          "bitrate": 2048,
+          "resolution": "1280x720@25"
+        },
+        "1": {
+          "bitrate": 512,
+          "resolution": "640x360@10"
+        }
+      }
+    }
+  },
+  {
+    "key": "camerazone:200",
+    "status": {
+      "id": 200,
+      "motion": false
+    },
+    "config": {
+      "id": 200,
+      "coordinates": [0, 0, 0, 10000, 10000, 10000, 10000, 0],
+      "enable": true,
+      "type": "motion",
+      "name": "main",
+      "color": [255, 0, 0]
+    }
+  },
+  {
+    "key": "cloud",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": "iot.shelly.cloud:6012/jrpc"
+    }
+  },
+  {
+    "key": "mqtt",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": null,
+      "client_id": "shellycamwindow-0876831fc169",
+      "user": null,
+      "ssl_ca": null,
+      "topic_prefix": "shellycamwindow-0876831fc169",
+      "rpc_ntf": true,
+      "status_ntf": false,
+      "use_client_cert": false,
+      "enable_rpc": true,
+      "enable_control": true
+    }
+  },
+  {
+    "key": "storage:0",
+    "status": {
+      "id": 0,
+      "rev": 0,
+      "sounds_rev": 0,
+      "fs_free": 0,
+      "fs_size": 0,
+      "present": false,
+      "active": false
+    },
+    "config": {
+      "id": 0,
+      "name": null,
+      "nfs": {
+        "host": null,
+        "path": null
+      }
+    }
+  },
+  {
+    "key": "sys",
+    "status": {
+      "mac": "0876831FC169",
+      "restart_required": false,
+      "time": "12:33",
+      "unixtime": 1797248004,
+      "last_sync_ts": 1797247249,
+      "uptime": 793,
+      "ram_size": 41955328,
+      "ram_free": 1777664,
+      "ram_min_free": 0,
+      "fs_size": 0,
+      "fs_free": 0,
+      "cfg_rev": 10,
+      "kvs_rev": 0,
+      "schedule_rev": 0,
+      "webhook_rev": 0,
+      "btrelay_rev": 0,
+      "storage_0_rev": 0,
+      "storage_sounds_0_rev": 0,
+      "available_updates": {},
+      "backup": {},
+      "default_config": {
+        "exists": false,
+        "max_size": 98240
+      },
+      "utc_offset": 3600
+    },
+    "config": {
+      "device": {
+        "name": null,
+        "mac": "0876831FC169",
+        "fw_id": "20261120-140250/2.3.99-cam14-gd7d3b27",
+        "discoverable": true,
+        "tls_check_cert_validity_time": true,
+        "enhanced_security": false
+      },
+      "location": {
+        "tz": "Europe/Amsterdam",
+        "lat": 52.2126,
+        "lon": 6.8711
+      },
+      "debug": {
+        "level": 2,
+        "file_level": null,
+        "mqtt": {
+          "enable": false
+        },
+        "websocket": {
+          "enable": false
+        },
+        "udp": {
+          "addr": null
+        }
+      },
+      "ui_data": {
+        "device_revision": "1-10"
+      },
+      "rpc_udp": {
+        "dst_addr": null,
+        "listen_port": null
+      },
+      "sntp": {
+        "server": "time.cloudflare.com"
+      },
+      "cfg_rev": 10
+    }
+  },
+  {
+    "key": "wifi",
+    "status": {
+      "sta_ip": "192.168.222.106",
+      "status": "got ip",
+      "ssid": "DrensoDev",
+      "channel": 11,
+      "rssi": -47,
+      "bssid": "76:ac:b9:2c:8c:03",
+      "sta_ip6": ["fe80::a76:83ff:fe1f:c169", "fd03:8586:4012:ec48:a76:83ff:fe1f:c169"]
+    },
+    "config": {
+      "ap": {
+        "ssid": "ShellyCamWindow-0876831FC169",
+        "is_open": true,
+        "enable": false
+      },
+      "sta": {
+        "ssid": "DrensoDev",
+        "is_open": false,
+        "enable": true,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "sta1": {
+        "ssid": null,
+        "is_open": true,
+        "enable": false,
+        "ipv4mode": "dhcp",
+        "ip": null,
+        "netmask": null,
+        "gw": null,
+        "nameserver": null
+      },
+      "roam": {
+        "rssi_thr": -80,
+        "interval": 60
+      }
+    }
+  },
+  {
+    "key": "ws",
+    "status": {
+      "connected": false
+    },
+    "config": {
+      "enable": false,
+      "server": null,
+      "ssl_ca": "ca.pem"
+    }
+  }
+]
