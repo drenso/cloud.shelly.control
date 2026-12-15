@@ -124,5 +124,8 @@
   },
   "1.6.0": {
     "en": "Add LAN support for 2PM Gen3, Nolu Bars Gen4, Nolu Floor Gen4, Nolu Hexo Gen4, Nolu Mosaic Gen4 & Nolu Trigon Gen4.  Add Z-Wave support for Wave 2PM & Wave PM Mini. Add power measurement support to Wave 1PM. Several smaller (stability) improvement."
+  },
+  "1.7.0": {
+    "en": "Add LAN support for IR Controller Gen4, Nolu Neonix Gen4, Nolu Ropix Gen4 & Window Camera. Significantly improve base memory usage."
   }
 }
